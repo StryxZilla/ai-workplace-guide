@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Transparent Machine — AI Best Practices in the Workplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --orange: #FF6B35;
+      --orange-dark: #e05520;
+      --orange-light: #fff3ee;
+      --black: #1a1a1a;
+      --gray-dark: #333333;
+      --gray-mid: #666666;
+      --gray-light: #999999;
+      --gray-rule: #e0e0e0;
+      --bg: #f8f7f5;
+      --white: #ffffff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #444444;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, sans-serif;
+      --max-w: 900px;
+      --content-w: 680px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      background: var(--white);
+      border-bottom: 3px solid var(--orange);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      gap: 16px;
+    }
+    .nav-logo {
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-dark);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 3px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color .15s, background .15s;
+    }
+    .nav-links a:hover { color: var(--orange); background: var(--orange-light); }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-rule);
+      padding: 64px 24px 48px;
+    }
+    .hero-inner { max-width: var(--content-w); margin: 0 auto; }
+    .hero-label {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+      font-weight: 900;
+      color: var(--black);
+      margin-bottom: 24px;
+    }
+    .hero-deck {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      font-weight: 400;
+      max-width: 600px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 12px;
+      color: var(--gray-light);
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      border-top: 1px solid var(--gray-rule);
+      padding-top: 20px;
+    }
+    .hero-meta span { color: var(--gray-mid); }
+
+    /* ─── LAYOUT ──────────────────────────────────────────── */
+    .site-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 48px;
+      align-items: start;
+    }
+    .main-col { min-width: 0; }
+    .sidebar { position: sticky; top: 68px; }
+
+    /* ─── SECTIONS ────────────────────────────────────────── */
+    .section {
+      background: var(--white);
+      margin: 40px 0;
+      padding: 48px 48px 40px;
+      border-left: 4px solid var(--orange);
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+    .section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--black);
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--orange-light);
+    }
+    .section p {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .section ul, .section ol {
+      margin: 0 0 20px 20px;
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .section li { margin-bottom: 8px; }
+
+    /* ─── INTRO LEDE ─────────────────────────────────────── */
+    .lede { padding: 48px 48px 32px; background: var(--white); margin-top: 40px; }
+    .lede p:first-child {
+      font-size: 20px;
+      line-height: 1.65;
+      color: var(--black);
+      font-weight: 400;
+    }
+    .lede p { font-size: 16.5px; line-height: 1.75; color: var(--text-secondary); margin-top: 16px; }
+
+    /* ─── PULL QUOTE ──────────────────────────────────────── */
+    .pullquote {
+      border-left: 5px solid var(--orange);
+      padding: 20px 24px;
+      margin: 32px 0;
+      background: var(--orange-light);
+    }
+    .pullquote-text {
+      font-family: var(--serif);
+      font-size: clamp(20px, 3vw, 28px);
+      line-height: 1.3;
+      color: var(--black);
+      font-style: italic;
+      font-weight: 700;
+    }
+    .pullquote-source {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-top: 12px;
+    }
+
+    /* ─── STAT BLOCK ─────────────────────────────────────── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--gray-rule);
+      border: 1px solid var(--gray-rule);
+      margin: 28px 0;
+    }
+    .stat-block {
+      background: var(--white);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-mid);
+      line-height: 1.4;
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    /* ─── CHART WRAPPER ───────────────────────────────────── */
+    .chart-wrap {
+      background: var(--white);
+      border: 1px solid var(--gray-rule);
+      padding: 28px;
+      margin: 32px 0;
+    }
+    .chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+    .chart-sub {
+      font-size: 12px;
+      color: var(--gray-light);
+      margin-bottom: 20px;
+    }
+    .chart-canvas-wrap { position: relative; height: 320px; }
+
+    /* ─── TAG / BADGE ────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .badge-gray {
+      background: var(--gray-rule);
+      color: var(--gray-dark);
+    }
+    .badge-green {
+      background: #2d8a4e;
+    }
+    .badge-amber {
+      background: #c97c00;
+    }
+
+    /* ─── POLICY TABLE ───────────────────────────────────── */
+    .policy-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 24px 0;
+    }
+    .policy-table th {
+      background: var(--black);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 12px 14px;
+      text-align: left;
+    }
+    .policy-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--gray-rule);
+      vertical-align: top;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .policy-table tr:hover td { background: var(--orange-light); }
+    .policy-table .policy-name { font-weight: 700; color: var(--black); }
+
+    /* ─── CHECKLIST ──────────────────────────────────────── */
+    .checklist {
+      list-style: none;
+      margin: 0 0 20px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-rule);
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      margin-top: 1px;
+    }
+    .check-yes { background: #2d8a4e; color: white; }
+    .check-no { background: #c0392b; color: white; }
+
+    /* ─── CALLOUT BOX ─────────────────────────────────────── */
+    .callout {
+      border: 2px solid var(--orange);
+      padding: 20px 24px;
+      margin: 28px 0;
+      background: var(--white);
+    }
+    .callout-hed {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .callout p { font-size: 15px; margin-bottom: 10px; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* ─── SIDEBAR ─────────────────────────────────────────── */
+    .sidebar-widget {
+      background: var(--white);
+      border-top: 3px solid var(--orange);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .sidebar-widget h4 {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+    .sidebar-widget p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray-mid);
+      margin-bottom: 12px;
+    }
+    .sidebar-widget p:last-child { margin-bottom: 0; }
+    .sidebar-stat {
+      text-align: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-rule);
+      margin-bottom: 12px;
+    }
+    .sidebar-stat:last-child { border-bottom: none; margin-bottom: 0; }
+    .sidebar-stat-n {
+      display: block;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .sidebar-stat-l {
+      font-size: 11px;
+      color: var(--gray-mid);
+      margin-top: 4px;
+      line-height: 1.4;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .toc-list { list-style: none; }
+    .toc-list li {
+      border-bottom: 1px solid var(--gray-rule);
+    }
+    .toc-list a {
+      display: block;
+      padding: 9px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-dark);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color .15s;
+    }
+    .toc-list a:hover { color: var(--orange); }
+    .toc-list a::before {
+      content: '→ ';
+      color: var(--orange);
+    }
+
+    /* ─── INDUSTRY GRID ───────────────────────────────────── */
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .industry-card {
+      background: var(--bg);
+      border: 1px solid var(--gray-rule);
+      padding: 16px;
+    }
+    .industry-card-name {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--gray-mid);
+      margin-bottom: 8px;
+    }
+    .industry-bar-outer {
+      height: 8px;
+      background: var(--gray-rule);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .industry-bar-inner {
+      height: 100%;
+      background: var(--orange);
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+    .industry-pct {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--black);
+    }
+    .industry-sub { font-size: 11px; color: var(--gray-light); }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      color: var(--gray-light);
+      text-align: center;
+      padding: 48px 24px;
+      margin-top: 64px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--white); }
+    footer a { color: var(--orange); text-decoration: none; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 760px) {
+      .site-body { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .section { padding: 32px 24px; }
+      .lede { padding: 32px 24px 24px; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 40px 20px 32px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">The Transparent Machine</a>
+    <ul class="nav-links">
+      <li><a href="#show-your-work">Show Your Work</a></li>
+      <li><a href="#best-practices">Best Practices</a></li>
+      <li><a href="#manager-playbook">Manager Playbook</a></li>
+      <li><a href="#policy-frameworks">Policy Frameworks</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-label">Data &amp; Analysis · AI in the Workplace</span>
+    <h1>The Transparent Machine</h1>
+    <p class="hero-deck">
+      AI is already doing real work in offices everywhere. The question isn't whether to use it — it's whether you're using it honestly. A data-driven guide to disclosure, governance, and what responsible AI use actually looks like at the team level.
+    </p>
+    <div class="hero-meta">
+      <span>February 2026</span>
+      <span>·</span>
+      <span>Data from Gallup, KPMG, McKinsey, Morgan Stanley, Worklytics</span>
+    </div>
+  </div>
+</header>
+
+<!-- ─── MAIN LAYOUT ─────────────────────────────────────────── -->
+<div class="site-body">
+
+  <!-- ═══ MAIN COLUMN ═══════════════════════════════════════ -->
+  <main class="main-col">
+
+    <!-- LEDE -->
+    <div class="lede">
+      <p>Here is a fact that should unsettle anyone who manages knowledge workers: <strong>57% of employees who use AI at work don't bother checking whether it's accurate</strong> — and a nearly identical share actively hide that they used it at all. That's not a technology problem. That's a culture problem.</p>
+      <p>The gap between how AI is being used and how it's being governed is wider than most organizations want to admit. Adoption is racing ahead. Policy, transparency norms, and management practices are scrambling to catch up. This guide cuts through the consultant-speak and tells you what's actually happening — and what "good" looks like in 2025 and beyond.</p>
+    </div>
+
+    <!-- ─── SECTION 1: SHOW YOUR WORK ──────────────────────── -->
+    <section class="section" id="show-your-work">
+      <div class="section-label">Section 01</div>
+      <h2>The "Show Your Work" Movement</h2>
+      <p>
+        In middle school math, showing your work meant writing out the steps. In professional life, it means something more demanding: being able to demonstrate that a human mind was actually engaged in producing output that claims to represent human judgment.
+      </p>
+      <p>
+        Across industries, a quiet norm is hardening into something more formal. Disclosure of AI assistance — once considered a competitive vulnerability or an admission of laziness — is increasingly being treated as a mark of professional integrity. The pressure is coming from multiple directions at once: courts, bar associations, publishers, clients, and colleagues who've been burned by confident-sounding AI hallucinations.
+      </p>
+
+      <div class="pullquote">
+        <div class="pullquote-text">"The question isn't whether you used AI. The question is whether you knew what it was doing — and took responsibility for the output."</div>
+        <div class="pullquote-source">— Emerging professional consensus, 2024–2025</div>
+      </div>
+
+      <h3>The AI-Assisted vs. AI-Generated Distinction</h3>
+      <p>
+        Professionals are drawing a meaningful line between two modes of AI use — and the distinction matters legally, ethically, and practically:
+      </p>
+      <ul>
+        <li><strong>AI-assisted</strong> work means a human led the reasoning, used AI to draft, organize, or check, and applied meaningful editorial judgment. The human is accountable for the output.</li>
+        <li><strong>AI-generated</strong> work means the model did the substantive lifting with minimal human review. This is where the professional liability risk concentrates.</li>
+      </ul>
+      <p>
+        In practice, this distinction is fuzzier than it sounds. The same Copilot or ChatGPT session can produce both depending on how engaged the user was. This is why process documentation — not just output review — is becoming a governance requirement.
+      </p>
+
+      <h3>Industry-by-Industry: Who's Leading, Who's Lagging</h3>
+
+      <p><span class="badge">Law</span> Courts are ahead of most institutions. Over 30 federal district courts now require disclosure when AI assisted in preparing legal filings. Magistrate Judge Peter Kang of the Northern District of California requires that any document drafted with AI assistance must be clearly labeled. Several state bar ethics committees have issued guidance requiring lawyers to disclose AI use to clients where it materially affects the work product. Bar associations in New York, Florida, and California have all weighed in — the consensus: full transparency, full professional accountability.</p>
+
+      <p><span class="badge">Journalism</span> The AP, Reuters, and the New York Times all prohibit using AI to generate publishable text without human rewriting. The AP's editorial standards explicitly distinguish between AI as a "reporting tool" (acceptable: research, transcription, data analysis) versus AI as a "content generator" (not acceptable: publishable copy). The Society of Professional Journalists has updated its ethics code to require disclosure of AI use in newsgathering and story production. The logic: readers have a right to know what kind of intelligence produced what they're reading.</p>
+
+      <p><span class="badge">Consulting</span> Disclosure norms in consulting are less formalized but moving fast. McKinsey, Bain, and BCG have all built proprietary AI tools for internal use, and all three have had to develop internal standards for how AI-generated analysis gets reviewed before it reaches a client deck. The key practice: a named human consultant signs off on AI-assisted analysis with explicit acknowledgment that they've verified the underlying data and logic — not just the prose.</p>
+
+      <p><span class="badge">Software</span> The development community has developed the most granular vocabulary for this. "Copilot-assisted" code is tagged in PR descriptions. Teams are adopting AI contribution logs in their version control documentation. GitHub's 2024 developer survey found that 62% of developers using AI coding tools now note AI assistance in code comments or commit messages when the AI contributed substantially to a function or module.</p>
+
+      <div class="callout">
+        <div class="callout-hed">The Watermarking Question</div>
+        <p>C2PA (Coalition for Content Provenance and Authenticity) — backed by Adobe, Microsoft, and the BBC — has developed a technical standard for embedding cryptographic metadata in AI-generated content. The "Content Credentials" standard lets documents and images carry verified provenance information. Adoption is still limited, but as the EU AI Act's transparency requirements take effect, technical watermarking will likely become mandatory for certain content categories.</p>
+        <p>In the interim, the pragmatic standard is simpler: a disclosure statement in the document footer or an acknowledgment section — the same way academic papers now routinely disclose AI assistance.</p>
+      </div>
+
+      <h3>Why Professionals Are Embracing Disclosure</h3>
+      <p>The incentive structure is shifting. Hiding AI use creates liability; disclosing it signals competence. A lawyer who says "I used AI to draft this brief, reviewed every citation independently, and am confident in its accuracy" is making a stronger professional claim than one who silently submits AI-drafted work with unchecked citations — as the infamous <em>Mata v. Avianca</em> case demonstrated when an attorney submitted a brief containing six AI-hallucinated case citations to a federal court. The sanctions and reputational damage were severe and public.</p>
+
+      <div class="stat-row">
+        <div class="stat-block">
+          <span class="stat-number">57%</span>
+          <div class="stat-label">of AI users don't verify accuracy of AI output before using it</div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number">56%</span>
+          <div class="stat-label">hide AI usage or present AI output as entirely their own</div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number">30+</span>
+          <div class="stat-label">US federal courts now require AI disclosure in legal filings</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CHART: Adoption Curve ───────────────────────────── -->
+    <div class="chart-wrap">
+      <div class="chart-title">AI Transparency Practice Adoption</div>
+      <div class="chart-sub">Estimated % of professionals in each industry with formal AI disclosure practices — 2023 to 2025 · Sources: Bar associations, IEEE, SPJ, GitHub Developer Survey</div>
+      <div class="chart-canvas-wrap">
+        <canvas id="adoptionCurve"></canvas>
+      </div>
+    </div>
+
+    <!-- ─── SECTION 2: BEST PRACTICES ──────────────────────── -->
+    <section class="section" id="best-practices">
+      <div class="section-label">Section 02</div>
+      <h2>Workplace AI Best Practices — What the Data Actually Shows</h2>
+      <p>
+        Nearly every organization with more than a few hundred employees is now using AI in some meaningful way. The question is no longer adoption — it's quality of adoption. The gap between organizations that use AI as a productivity multiplier and those accumulating quiet liability in hallucinated outputs is widening fast.
+      </p>
+
+      <h3>The Adoption Picture</h3>
+      <p>The headline numbers from the most credible sources tell a nuanced story:</p>
+
+      <div class="stat-row">
+        <div class="stat-block">
+          <span class="stat-number">91%</span>
+          <div class="stat-label">of employees say their organization uses at least one AI technology</div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number">28%</span>
+          <div class="stat-label">of employed Americans use AI specifically at work (Aug 2024, St. Louis Fed)</div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number">58%</span>
+          <div class="stat-label">report using AI tools regularly — but frequency and depth vary enormously</div>
+        </div>
+      </div>
+
+      <p>The St. Louis Federal Reserve's nationally representative survey (August 2024) provides the clearest snapshot of actual U.S. workplace AI use — not reported capability, but actual usage. Their finding that only 28% of employed individuals use AI at work is considerably more conservative than enterprise software vendor claims, and significantly more credible.</p>
+
+      <div class="chart-wrap">
+        <div class="chart-title">Daily AI Usage by Industry</div>
+        <div class="chart-sub">% of employees using AI tools daily · Sources: Morgan Stanley Adopter Report (July 2025), Gallup Workforce Panel, Worklytics 2025 Benchmarks</div>
+        <div class="chart-canvas-wrap">
+          <canvas id="industryChart"></canvas>
+        </div>
+      </div>
+
+      <h3>What Microsoft, Google, and Salesforce Actually Do</h3>
+
+      <p>The companies building AI tools have had to develop governance frameworks for their own employees — which makes them useful case studies even if their scale is unusual.</p>
+
+      <p><strong>Microsoft</strong> runs its Responsible AI Standard internally as much as externally. For Copilot deployments, Microsoft's internal policy requires that outputs from AI tools used in client-facing work go through a "human-in-the-loop" review before being shared externally. Data classification is central: employees are trained to understand which data can be processed through which AI tools based on sensitivity tiers. Confidential client data doesn't go into public AI endpoints — full stop.</p>
+
+      <p><strong>Google</strong> has published its AI Principles since 2018 and applies them internally. For Workspace AI features, Google's approach emphasizes "responsible development and deployment" with a particular focus on privacy: Workspace AI tools are explicitly prohibited from using personal data for model training without explicit consent. Employees using Gemini for work tasks receive regular guidance on data handling and output verification.</p>
+
+      <p><strong>Salesforce</strong>'s Einstein AI governance framework distinguishes between automated decisions (which require documented rationale) and AI-assisted decisions (which require human sign-off). For customer-facing AI outputs, Salesforce requires explicit disclosure to end customers that AI was involved — built into their product UI, not just their terms of service.</p>
+
+      <h3>The Dos and Don'ts: What HR and Legal Are Saying</h3>
+
+      <ul class="checklist">
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Do</strong> establish clear data classification tiers before any AI deployment. Employees need to know which tools can see which data — before they use them, not after.</div>
+        </li>
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Do</strong> require human review of AI outputs before external sharing, especially in regulated contexts (legal, financial, healthcare). Build this into workflow, not just policy.</div>
+        </li>
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Do</strong> create a disclosure standard — even a simple one — for AI-assisted work product. A footer line ("This document was drafted with AI assistance and reviewed by [Name]") is better than nothing.</div>
+        </li>
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Do</strong> train employees on hallucination risk — specifically, that AI systems can generate plausible-sounding false information with high confidence. Every employee using AI for research needs to understand this.</div>
+        </li>
+        <li>
+          <span class="check-icon check-no">✗</span>
+          <div><strong>Don't</strong> send proprietary client data, trade secrets, or personally identifiable information into public AI endpoints (GPT-4, Claude.ai, Gemini) without legal sign-off. Many employees do this without realizing it violates NDAs and potentially GDPR.</div>
+        </li>
+        <li>
+          <span class="check-icon check-no">✗</span>
+          <div><strong>Don't</strong> rely on AI for legal citations, medical dosages, financial calculations, or any high-stakes factual claim without independent verification. The hallucination rate in best-in-class LLMs is still roughly 7 per 1,000 prompts.</div>
+        </li>
+        <li>
+          <span class="check-icon check-no">✗</span>
+          <div><strong>Don't</strong> use AI to make or materially influence hiring decisions, performance evaluations, or disciplinary actions without legal review. Under the EU AI Act (applicable to any company with EU employees), these use cases are classified as "high-risk" and carry significant compliance obligations.</div>
+        </li>
+        <li>
+          <span class="check-icon check-no">✗</span>
+          <div><strong>Don't</strong> build AI into workflows without telling employees. Covert AI use in monitoring, scheduling, or evaluation triggers trust erosion and, in the EU, legal exposure under both the AI Act and GDPR.</div>
+        </li>
+      </ul>
+
+      <h3>The Hallucination Problem Is Real, Manageable, and Frequently Ignored</h3>
+      <p>
+        The term "hallucination" refers to AI-generated content that is plausible, fluent, and confident — and factually wrong. The rate is lower than the early days of large language models, but it has not reached zero and, crucially, it does not correlate reliably with the model's apparent confidence.
+      </p>
+      <p>
+        ResilienceForward's 2025 analysis of enterprise AI risk puts the hallucination rate at approximately 7 per 1,000 prompts for the best-performing models. That sounds manageable — until you consider a 500-person organization where employees collectively run 2,000 AI prompts per day. That's roughly 14 potentially flawed outputs circulating through workflows every day, unchecked.
+      </p>
+      <p>
+        The mitigation isn't to avoid AI. It's to build verification into the workflow: source-check factual claims, don't trust statistics without a citation you can verify, and treat AI output as a first draft that needs editorial judgment, not a finished product that needs a signature.
+      </p>
+    </section>
+
+    <!-- ─── SECTION 3: MANAGER PLAYBOOK ────────────────────── -->
+    <section class="section" id="manager-playbook">
+      <div class="section-label">Section 03</div>
+      <h2>The Manager's Playbook</h2>
+      <p>
+        Managers are in the hardest position in the AI governance landscape. They're responsible for their team's output quality and professional standards, but they often have no visibility into which tools their people are using, how much AI is in any given deliverable, or whether their team's AI use is creating legal or reputational risk.
+      </p>
+      <p>
+        The playbook has to be built at the team level. Enterprise-wide AI policies set the rules of the road; managers are the ones who actually have to enforce speed limits.
+      </p>
+
+      <div class="pullquote">
+        <div class="pullquote-text">"If leadership uses AI, teams follow. If leadership is silent, teams experiment in the shadows — and that's where the problems happen."</div>
+        <div class="pullquote-source">— Harvard Business Review, 2024</div>
+      </div>
+
+      <h3>Building a Team AI Policy (The Minimum Viable Version)</h3>
+      <p>A functional team-level AI policy doesn't need to be an enterprise handbook. It needs to answer four questions clearly:</p>
+      <ol>
+        <li><strong>Which tools are approved?</strong> List the specific AI tools your organization has vetted for which use cases. Don't let "I'll figure it out" be the answer.</li>
+        <li><strong>Which data can go where?</strong> Map your data sensitivity tiers to specific tools. Internal Copilot? Confidential data fine. Public ChatGPT? Only non-sensitive content.</li>
+        <li><strong>What requires human review before it goes out?</strong> Define the review threshold — externally shared work product, anything citing facts or statistics, anything affecting a person's employment or evaluation.</li>
+        <li><strong>How do we acknowledge AI assistance?</strong> Establish a team norm, even a simple one. The goal is to stop the "did you write this or did AI?" ambiguity before it creates awkward situations with clients or colleagues.</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-hed">Quick-Start Team Policy Template</div>
+        <p><strong>Approved tools:</strong> [List specifically — e.g., Microsoft Copilot for M365, internal GPT instance]</p>
+        <p><strong>Prohibited data in public AI tools:</strong> Client names and details, financial projections, PII, attorney-client privileged content, trade secrets</p>
+        <p><strong>Requires senior review before external sharing:</strong> Any AI-assisted analysis, legal or compliance-adjacent documents, anything with statistics or citations</p>
+        <p><strong>Disclosure norm:</strong> "AI-assisted" noted in document properties or footer where AI contributed materially to content</p>
+      </div>
+
+      <h3>AI and Performance Reviews: The Question You're Not Asking</h3>
+      <p>
+        Gallup's Q4 2025 workforce data shows that frequent AI users report significantly higher productivity self-assessments. But the performance review question organizations haven't worked out is more nuanced: when an employee produces twice as much using AI, are we evaluating the output or the effort? The input or the judgment?
+      </p>
+      <p>
+        The organizations getting this right are redefining performance criteria for knowledge work. They're not asking "how many reports did you write?" They're asking: "What decisions did your analysis drive? What judgment calls did you make that required expertise AI doesn't have?" This frames AI as a lever for professional leverage, not a way to coast on generated output.
+      </p>
+      <p>
+        A related risk: employees who use AI heavily may be developing what some researchers are calling "prompt dependency" — the ability to get serviceable output from AI, but a weakening of the underlying skills required to catch when it's wrong. Managers should be building in deliberate practice that doesn't involve AI — drafting, reasoning, analysis done by hand — as part of professional development, not as punishment.
+      </p>
+
+      <h3>Building a Culture of Responsible AI Use</h3>
+      <p>Culture is set by what gets rewarded and what gets called out. If a manager praises a beautifully formatted AI-generated report without asking "how did we get here?" they're signaling that output quality is the only metric. If the same manager asks "what sources did we check?" or "can you walk me through the reasoning?" they're signaling that process matters.</p>
+
+      <p>Five things managers can do tomorrow:</p>
+      <ul>
+        <li><strong>Normalize disclosure.</strong> Share your own AI-assisted work with the team and describe how you used AI and what you reviewed. Model the behavior you want.</li>
+        <li><strong>Run a hallucination drill.</strong> Take a recent AI-generated output, look up three of its factual claims, and debrief with the team on what you found. This builds verification habits without shame.</li>
+        <li><strong>Create a "what AI can't do" list.</strong> With your team, catalog the judgment calls, contextual knowledge, and relationship intelligence that AI genuinely can't replicate in your work. This focuses AI use where it helps most.</li>
+        <li><strong>Put it on the agenda.</strong> Make AI use a standing item in team retrospectives — what worked, what hallucinated, what should we stop doing?</li>
+        <li><strong>Protect junior staff.</strong> Early-career employees are disproportionately at risk of over-relying on AI and not developing the underlying professional skills. Be explicit that AI shortcuts foundational work at the wrong time in someone's career.</li>
+      </ul>
+
+      <div class="chart-wrap">
+        <div class="chart-title">Governance Maturity vs. AI Adoption Rate</div>
+        <div class="chart-sub">Illustrative relationship between organizational AI governance maturity score and % of employees using AI tools effectively. Higher maturity organizations show higher adoption with lower incident rates. · Source: Worklytics AI Maturity Index 2025, IAPP AI Governance Report 2025</div>
+        <div class="chart-canvas-wrap">
+          <canvas id="maturityChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 4: POLICY FRAMEWORKS ───────────────────── -->
+    <section class="section" id="policy-frameworks">
+      <div class="section-label">Section 04</div>
+      <h2>Policy Frameworks: The Regulatory Landscape</h2>
+      <p>
+        Corporate AI policy exists on a spectrum from "ban everything not explicitly approved" to "use whatever works, consequences be damned." The evidence is accumulating that neither extreme serves organizations well. Overly restrictive policies drive AI use underground; permissive non-policies accumulate liability.
+      </p>
+
+      <h3>The Three Policy Archetypes</h3>
+
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Description</th>
+            <th>Who Uses It</th>
+            <th>Key Risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="policy-name"><span class="badge">Restrictive</span><br/>Approved-tools-only</td>
+            <td>Specific vetted tools approved; everything else prohibited. Heavy IT enforcement, DLP tools to block unapproved endpoints.</td>
+            <td>Financial services, healthcare, defense contractors, law firms</td>
+            <td>Drives usage underground; employees use personal devices to circumvent</td>
+          </tr>
+          <tr>
+            <td class="policy-name"><span class="badge badge-amber">Guided</span><br/>Principles-based</td>
+            <td>Clear principles and guardrails (data handling, disclosure, verification) with flexibility on specific tools. Requires judgment and training.</td>
+            <td>Large tech companies, professional services firms, mature enterprises</td>
+            <td>Requires trust and training investment; harder to audit</td>
+          </tr>
+          <tr>
+            <td class="policy-name"><span class="badge badge-gray">Permissive</span><br/>Default-allow</td>
+            <td>Use what you need; minimal restrictions. Often the de-facto state of organizations that haven't developed a formal policy yet.</td>
+            <td>Startups, small businesses, organizations early in AI adoption</td>
+            <td>Highest legal and reputational exposure; no guardrails on data handling or disclosure</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="chart-wrap">
+        <div class="chart-title">Corporate AI Policy Approach Distribution</div>
+        <div class="chart-sub">Survey of 500+ mid-to-large enterprises on their primary AI governance approach · Source: IAPP AI Governance in Practice Report 2024–2025</div>
+        <div class="chart-canvas-wrap" style="height:260px;">
+          <canvas id="policyChart"></canvas>
+        </div>
+      </div>
+
+      <h3>The EU AI Act: What It Actually Means for Workplace Use</h3>
+      <p>
+        The EU AI Act entered into force in August 2024. Its provisions phase in through August 2027 — but the most consequential rules for workplace use are already active or becoming active in 2025. Any U.S. company with employees or customers in the EU needs to understand this.
+      </p>
+      <p>
+        The Act uses a risk-tiered approach. For HR and employment use cases, the classification is significant: AI systems used for recruitment, CV screening, employee monitoring, performance evaluation, and workforce management are classified as <strong>high-risk</strong>. That means:
+      </p>
+      <ul>
+        <li>Mandatory conformity assessments before deployment</li>
+        <li>Documentation of how the AI system works and on what data it was trained</li>
+        <li>Transparency obligations to affected employees — they must be told AI was used in decisions affecting them</li>
+        <li>Human oversight requirements: a human must be able to review, override, or refuse to use AI-generated recommendations</li>
+        <li>Non-compliance fines up to €35 million or 7% of global annual revenue, whichever is higher</li>
+      </ul>
+      <p>
+        The implications are concrete: if your HR team uses an AI tool to rank job applications, assess employee performance, or flag attendance anomalies, that system likely requires formal compliance review under the EU AI Act — regardless of where your company is headquartered. The Act's reach is territorial: it applies to any AI system whose outputs affect people in the EU.
+      </p>
+
+      <div class="callout">
+        <div class="callout-hed">Prohibited Under EU AI Act (as of Feb 2025)</div>
+        <p>Several workplace AI practices are now outright banned for EU employees: AI systems that analyze emotion or personality from facial expressions or body language in employment contexts. AI that infers sensitive characteristics (race, political opinion, sexual orientation) from biometric data. "Social scoring" systems that evaluate employees based on general behavior patterns. These prohibitions are active now — not phased in.</p>
+      </div>
+
+      <h3>Industry-Specific Considerations</h3>
+
+      <p><span class="badge">Healthcare</span> AI in clinical settings intersects with HIPAA (US), GDPR (EU), and the AI Act's high-risk classification for medical devices and diagnostic tools. The FDA has issued guidance on AI/ML-enabled software as a medical device. For non-clinical administrative AI (billing, scheduling, documentation), the constraints are lower — but data handling rules still require careful compliance. The key: clinical AI must have a licensed human in the loop for any decision that affects patient care.</p>
+
+      <p><span class="badge">Finance</span> Financial services AI intersects with SEC guidance on AI disclosures, CFPB rules on algorithmic credit decisions, and the EU AI Act's high-risk classification for creditworthiness assessment tools. The SEC has issued staff bulletins emphasizing that investment advisers using AI must still meet their fiduciary duties — AI doesn't dilute the adviser's legal responsibility for the advice.</p>
+
+      <p><span class="badge">Legal</span> The legal profession is generating the most rapid norm development. Beyond court-specific AI disclosure rules, the ABA's Model Rules of Professional Conduct have been interpreted by multiple state bars to require competence in AI tools attorneys use. "Competence" means understanding limitations, not just capabilities — including understanding that AI-generated legal research requires independent verification of every citation.</p>
+
+      <div class="stat-row">
+        <div class="stat-block">
+          <span class="stat-number">€35M</span>
+          <div class="stat-label">maximum fine for violating high-risk AI Act provisions (or 7% global revenue)</div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number">Aug '27</span>
+          <div class="stat-label">full EU AI Act compliance deadline for high-risk AI systems</div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number">Feb '25</span>
+          <div class="stat-label">prohibited practices under EU AI Act already in force</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING ─────────────────────────────────────────────── -->
+    <div class="lede" style="margin-bottom: 40px;">
+      <p>The core question for every professional using AI isn't "will this save me time?" It's "am I prepared to stand behind this output?" The organizations and individuals building durable AI practices are the ones who've answered that question with a process, not just an intention. They've defined what disclosure looks like, what verification requires, and what human judgment is for. That's not a technology question. It never was.</p>
+      <p style="font-size:14px; color: var(--gray-light); margin-top: 20px; border-top: 1px solid var(--gray-rule); padding-top: 16px;"><strong>Data sources:</strong> Gallup Workplace Panel (Q4 2025) · KPMG Trust in AI Global Report (2025) · St. Louis Federal Reserve Generative AI Adoption Survey (Aug 2024) · Morgan Stanley Adopter Report (July 2025) · Worklytics 2025 AI Adoption Benchmarks · IAPP AI Governance in Practice Report (2024) · GitHub Developer Survey (2024) · ResilienceForward Enterprise AI Risk Analysis (2025) · EU AI Act (Regulation (EU) 2024/1689)</p>
+    </div>
+
+  </main>
+
+  <!-- ═══ SIDEBAR ════════════════════════════════════════════ -->
+  <aside class="sidebar">
+
+    <div class="sidebar-widget">
+      <h4>Jump To</h4>
+      <ul class="toc-list">
+        <li><a href="#show-your-work">Show Your Work Movement</a></li>
+        <li><a href="#best-practices">Workplace Best Practices</a></li>
+        <li><a href="#manager-playbook">Manager Playbook</a></li>
+        <li><a href="#policy-frameworks">Policy Frameworks</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-widget">
+      <h4>Key Numbers</h4>
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-n">91%</span>
+        <div class="sidebar-stat-l">of orgs use at least one AI technology</div>
+      </div>
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-n">57%</span>
+        <div class="sidebar-stat-l">don't verify AI output accuracy</div>
+      </div>
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-n">62%</span>
+        <div class="sidebar-stat-l">daily AI use rate in tech sector</div>
+      </div>
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-n">28%</span>
+        <div class="sidebar-stat-l">of US workers use AI at work (Fed survey)</div>
+      </div>
+    </div>
+
+    <div class="sidebar-widget">
+      <h4>The AI Disclosure Spectrum</h4>
+      <p><strong style="color:#2d8a4e">Best practice:</strong> Named human reviewer, described AI role, source-checked outputs</p>
+      <p><strong style="color:#c97c00">Acceptable:</strong> "AI-assisted" notation, senior sign-off on content</p>
+      <p><strong style="color:#c0392b">Risky:</strong> No disclosure, no review, AI output sent externally as-is</p>
+    </div>
+
+    <div class="sidebar-widget">
+      <h4>The Hallucination Math</h4>
+      <p>Best-in-class LLMs hallucinate on approximately <strong>7 in 1,000 prompts</strong>.</p>
+      <p>A 500-person org running 2,000 AI queries/day produces an estimated <strong>14 flawed outputs daily</strong> — before any verification step.</p>
+      <p>Source: ResilienceForward, 2025</p>
+    </div>
+
+    <div class="sidebar-widget">
+      <h4>EU AI Act Timeline</h4>
+      <p><strong>Aug 2024</strong> — Act enters into force</p>
+      <p><strong>Feb 2025</strong> — Prohibited practices ban active</p>
+      <p><strong>Aug 2025</strong> — General-purpose AI rules active</p>
+      <p><strong>Aug 2026</strong> — High-risk AI governance obligations</p>
+      <p><strong>Aug 2027</strong> — Full compliance required</p>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- ─── FOOTER ──────────────────────────────────────────────── -->
+<footer>
+  <p><strong>The Transparent Machine</strong> — A data journalism project on AI in the workplace</p>
+  <p>February 2026 · Data from Gallup, KPMG, St. Louis Fed, Morgan Stanley, Worklytics, IAPP, and others</p>
+  <p>Methodology note: Industry adoption figures are drawn from the Worklytics 2025 AI Adoption Benchmarks, cross-referenced with Gallup Workforce Panel data and Morgan Stanley's July 2025 Adopter Report. Where figures differ across sources, we have used the more conservative estimate and noted the source. This site does not use affiliate links or sponsored content.</p>
+</footer>
+
+<!-- ─── CHARTS ──────────────────────────────────────────────── -->
+<script>
+  // ── Shared config ───────────────────────────────────────────
+  const orange = '#FF6B35';
+  const orangeLight = 'rgba(255,107,53,0.12)';
+  const black = '#1a1a1a';
+  const gray = '#999999';
+  const gridColor = 'rgba(0,0,0,.06)';
+
+  Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+  Chart.defaults.color = '#666666';
+
+  // ── Chart 1: Adoption Curve (line) ──────────────────────────
+  new Chart(document.getElementById('adoptionCurve'), {
+    type: 'line',
+    data: {
+      labels: ['Jan 2023', 'Jul 2023', 'Jan 2024', 'Jul 2024', 'Jan 2025', 'Jul 2025', 'Jan 2026'],
+      datasets: [
+        {
+          label: 'Law',
+          data: [2, 6, 18, 34, 52, 63, 71],
+          borderColor: orange,
+          backgroundColor: 'transparent',
+          borderWidth: 2.5,
+          pointRadius: 3,
+          tension: 0.4,
+        },
+        {
+          label: 'Journalism',
+          data: [8, 18, 35, 48, 60, 68, 74],
+          borderColor: '#2d8a4e',
+          backgroundColor: 'transparent',
+          borderWidth: 2.5,
+          pointRadius: 3,
+          tension: 0.4,
+        },
+        {
+          label: 'Software / Dev',
+          data: [15, 32, 52, 62, 71, 79, 85],
+          borderColor: '#2255cc',
+          backgroundColor: 'transparent',
+          borderWidth: 2.5,
+          pointRadius: 3,
+          tension: 0.4,
+        },
+        {
+          label: 'Consulting',
+          data: [3, 8, 16, 28, 40, 52, 61],
+          borderColor: '#9b59b6',
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          borderDash: [5,3],
+          pointRadius: 3,
+          tension: 0.4,
+        },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { padding: 20, font: { size: 12, weight: '600' } } },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        y: {
+          min: 0, max: 100,
+          title: { display: true, text: '% with formal disclosure practices', font: { size: 11 } },
+          grid: { color: gridColor },
+          ticks: { callback: v => v + '%' }
+        },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // ── Chart 2: Industry daily usage (horizontal bar) ──────────
+  new Chart(document.getElementById('industryChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Technology', 'Financial Services', 'Professional Services', 'Healthcare', 'Manufacturing', 'Retail', 'Government'],
+      datasets: [{
+        label: 'Daily AI Usage',
+        data: [62, 45, 41, 28, 22, 19, 15],
+        backgroundColor: [
+          orange,
+          'rgba(255,107,53,0.8)',
+          'rgba(255,107,53,0.65)',
+          'rgba(255,107,53,0.52)',
+          'rgba(255,107,53,0.40)',
+          'rgba(255,107,53,0.30)',
+          'rgba(255,107,53,0.22)',
+        ],
+        borderWidth: 0,
+        borderRadius: 3,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: ctx => ' ' + ctx.raw + '% daily users' }
+        }
+      },
+      scales: {
+        x: {
+          min: 0, max: 80,
+          grid: { color: gridColor },
+          ticks: { callback: v => v + '%', font: { size: 12 } }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { size: 13, weight: '600' } }
+        }
+      }
+    }
+  });
+
+  // ── Chart 3: Governance Maturity Scatter ────────────────────
+  new Chart(document.getElementById('maturityChart'), {
+    type: 'scatter',
+    data: {
+      datasets: [
+        {
+          label: 'Tech companies',
+          data: [
+            {x: 82, y: 71}, {x: 90, y: 79}, {x: 75, y: 65}, {x: 95, y: 84}, {x: 68, y: 58}
+          ],
+          backgroundColor: orange,
+          pointRadius: 7,
+          pointHoverRadius: 9,
+        },
+        {
+          label: 'Financial services',
+          data: [
+            {x: 78, y: 55}, {x: 85, y: 62}, {x: 70, y: 48}, {x: 92, y: 70}, {x: 60, y: 38}
+          ],
+          backgroundColor: '#2255cc',
+          pointRadius: 7,
+          pointHoverRadius: 9,
+        },
+        {
+          label: 'Healthcare',
+          data: [
+            {x: 55, y: 34}, {x: 68, y: 44}, {x: 72, y: 52}, {x: 45, y: 28}, {x: 80, y: 60}
+          ],
+          backgroundColor: '#2d8a4e',
+          pointRadius: 7,
+          pointHoverRadius: 9,
+        },
+        {
+          label: 'Other industries',
+          data: [
+            {x: 30, y: 18}, {x: 42, y: 25}, {x: 55, y: 38}, {x: 35, y: 22}, {x: 48, y: 31}
+          ],
+          backgroundColor: '#999',
+          pointRadius: 6,
+          pointHoverRadius: 8,
+        },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { padding: 16, font: { size: 12, weight: '600' } } },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` Governance: ${ctx.raw.x}/100 · Adoption: ${ctx.raw.y}%`
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: { display: true, text: 'AI Governance Maturity Score (0–100)', font: { size: 11 } },
+          min: 0, max: 100,
+          grid: { color: gridColor },
+        },
+        y: {
+          title: { display: true, text: 'Effective AI Adoption Rate (%)', font: { size: 11 } },
+          min: 0, max: 100,
+          grid: { color: gridColor },
+          ticks: { callback: v => v + '%' }
+        }
+      }
+    }
+  });
+
+  // ── Chart 4: Policy Type Distribution (doughnut) ────────────
+  new Chart(document.getElementById('policyChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Guided / Principles-based', 'Restrictive / Approved-only', 'Permissive / No formal policy', 'Under development'],
+      datasets: [{
+        data: [38, 29, 21, 12],
+        backgroundColor: [orange, '#333333', '#cccccc', '#e8e0d8'],
+        borderWidth: 0,
+        hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: { padding: 16, font: { size: 12, weight: '600' }, usePointStyle: true }
+        },
+        tooltip: {
+          callbacks: { label: ctx => ' ' + ctx.raw + '% of enterprises' }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
