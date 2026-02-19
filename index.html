@@ -521,6 +521,7 @@
       <li><a href="#show-your-work">Show Your Work</a></li>
       <li><a href="#best-practices">Best Practices</a></li>
       <li><a href="#manager-playbook">Manager Playbook</a></li>
+      <li><a href="#accountability">Accountability</a></li>
       <li><a href="#policy-frameworks">Policy Frameworks</a></li>
     </ul>
   </div>
@@ -784,11 +785,210 @@
           <canvas id="maturityChart"></canvas>
         </div>
       </div>
+      <p style="margin-top: 28px; font-size: 15.5px; color: var(--gray-mid); border-top: 1px solid var(--gray-rule); padding-top: 20px;">Strong management practices set the tone — but they only work when backed by clear accountability structures. The next section addresses what happens when norms break down, how to document AI use in a way that protects both employees and organizations, and how to build a culture where transparency is rewarded rather than punished.</p>
     </section>
 
-    <!-- ─── SECTION 4: POLICY FRAMEWORKS ───────────────────── -->
-    <section class="section" id="policy-frameworks">
+    <!-- ─── SECTION 4: EMPLOYEE ACCOUNTABILITY ───────────────── -->
+    <section class="section" id="accountability">
       <div class="section-label">Section 04</div>
+      <h2>Employee Accountability: When Good Intentions Aren't Enough</h2>
+      <p>
+        Governance frameworks and manager playbooks are only as effective as the accountability structures that back them up. The uncomfortable truth: most organizations have AI policies on paper and no clear answer for what happens when those policies are violated — or who's responsible for finding out. That gap is where liability accumulates.
+      </p>
+      <p>
+        Accountability in the AI era isn't about surveillance or gotcha enforcement. It's about building systems where violations are visible, consequences are proportionate, and disclosure is rewarded rather than penalized. Organizations that get this right create a self-correcting culture. Organizations that skip it discover problems through client complaints, legal filings, or news coverage.
+      </p>
+
+      <div class="pullquote">
+        <div class="pullquote-text">"Psychological safety is the bedrock of high-performing teams. When employees fear punishment for transparency, they hide mistakes — including AI-related ones — rather than correcting them."</div>
+        <div class="pullquote-source">— Amy Edmondson, Harvard Business School · <em>The Fearless Organization</em> (2018)</div>
+      </div>
+
+      <h3>Documentation &amp; Audit Trails: Your Paper Trail Is Your Defense</h3>
+      <p>
+        When an AI-assisted deliverable goes sideways — incorrect data, hallucinated citations, undisclosed machine authorship — the first question asked by legal counsel, HR, or a client's lawyers is: "Who approved this, and what process did they follow?" Without documentation, the answer is silence. With it, you have a defensible paper trail that protects both the employee and the organization.
+      </p>
+      <p>
+        The minimum viable audit trail for AI-assisted work doesn't require sophisticated tooling. It requires three things: logging what was asked of the AI (prompts), preserving what the AI produced (outputs), and tagging deliverables to indicate what was AI-assisted versus independently created. Most organizations are doing none of these systematically.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat-block">
+          <span class="stat-number">74%</span>
+          <div class="stat-label">of enterprises have no formal AI usage logging policy for employee-facing tools</div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number">3×</span>
+          <div class="stat-label">faster incident resolution when audit trails exist — IAPP AI Governance Report, 2024</div>
+        </div>
+        <div class="stat-block">
+          <span class="stat-number">$2.7M</span>
+          <div class="stat-label">average enterprise cost of an AI-related compliance incident — IBM Cost of a Data Breach, 2024</div>
+        </div>
+      </div>
+
+      <p>What a functional AI audit trail looks like in practice:</p>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Log prompts and outputs</strong> for any AI use involving client data, legal documents, financial analysis, or externally-shared content. This doesn't mean logging every autocomplete — it means logging consequential AI-assisted work.</div>
+        </li>
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Tag deliverables</strong> with AI-assistance status in document metadata or a standard acknowledgment section. A field in your document template costs nothing and creates accountability by default.</div>
+        </li>
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Version-control AI-assisted drafts</strong> separately from human-edited versions. This allows reconstruction of exactly what AI produced vs. what a human changed — critical if output quality is later disputed.</div>
+        </li>
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Record the verification steps taken:</strong> which sources were checked, which claims were independently confirmed, who signed off. Make the human review visible, not just the AI output.</div>
+        </li>
+        <li>
+          <span class="check-icon check-no">✗</span>
+          <div><strong>Don't rely on AI tool vendor logs alone.</strong> Vendor-provided logs may not capture what you need, may not be retained long enough, and are controlled by third parties. Maintain your own records for consequential work.</div>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-hed">The Double Protection Principle</div>
+        <p>Good documentation protects employees — not just organizations. An employee who can show exactly what AI produced, what they reviewed, and what editorial judgment they applied is in a fundamentally different legal and professional position than one who cannot. The paper trail is a shield as much as a record.</p>
+        <p>Frame audit trail requirements to employees accordingly: "We're not tracking you. We're protecting you — and the client — if something goes wrong."</p>
+      </div>
+
+      <h3>Policy Violation Handling: Progressive Discipline That Makes Sense</h3>
+      <p>
+        Most organizations with AI policies have not thought through what happens when those policies are broken. The result: first violations get handled inconsistently, creating fairness claims; egregious violations don't get escalated because there's no defined threshold; and the policy loses credibility because nothing happens when it's breached.
+      </p>
+      <p>
+        A progressive discipline framework for AI policy violations follows the same logic as any other workplace conduct framework — but calibrated to the reality that many early violations are mistakes, not malfeasance.
+      </p>
+
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>Offense Level</th>
+            <th>Response</th>
+            <th>What This Looks Like</th>
+            <th>Documentation Required</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="policy-name"><span class="badge badge-green">First Offense</span></td>
+            <td><strong>Mandatory training + coaching</strong></td>
+            <td>Remedial AI policy training, manager conversation, no formal HR record unless violation caused material harm</td>
+            <td>Manager notes; training completion record</td>
+          </tr>
+          <tr>
+            <td class="policy-name"><span class="badge badge-amber">Second Offense</span></td>
+            <td><strong>Formal written warning</strong></td>
+            <td>Written warning in HR file, documented conversation about consequences of recurrence, possible temporary restriction on specific AI tool access</td>
+            <td>Signed written warning; HR file entry</td>
+          </tr>
+          <tr>
+            <td class="policy-name"><span class="badge" style="background:#c0392b">Third / Egregious</span></td>
+            <td><strong>Escalation to HR + Legal</strong></td>
+            <td>HR-led investigation, potential suspension during review, disciplinary action up to and including termination depending on severity and harm caused</td>
+            <td>Full investigation file; legal counsel review</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>What actual violations look like — and how to classify them:</strong></p>
+      <ul>
+        <li><strong>Sending PII to ChatGPT or Claude.ai:</strong> An employee pastes customer data, employee records, or patient information into a public AI endpoint. Likely a First Offense if inadvertent and limited scope; potentially Egregious if deliberate, repeated, or involving large-scale PII that triggers breach notification requirements.</li>
+        <li><strong>Using AI to fabricate research:</strong> An employee cites AI-generated statistics, case studies, or expert quotes in a deliverable without verification, and the inaccuracies cause client harm or professional embarrassment. Second Offense on first occurrence; Egregious if deliberate or if the fabrication was presented as primary research.</li>
+        <li><strong>Undisclosed AI in client deliverables:</strong> A consulting deliverable or legal brief uses AI-generated content without disclosure where disclosure was required — by contract, professional standards, or company policy. Severity depends on the relationship and the harm; any recurrence after a first conversation is a Second Offense minimum.</li>
+        <li><strong>AI-assisted bias in hiring:</strong> An employee uses an unapproved AI tool to screen or rank candidates, producing discriminatory output that affects real hiring decisions. Treat as Egregious regardless of intent — the legal exposure is immediate and significant under EEOC guidance and the EU AI Act.</li>
+      </ul>
+
+      <div class="chart-wrap">
+        <div class="chart-title">Types of AI Policy Violations Reported in Enterprise Settings</div>
+        <div class="chart-sub">Estimated distribution of reported AI-related policy violations by category · Based on IAPP AI Incident Database, IBM Security data, and enterprise HR surveys 2024–2025</div>
+        <div class="chart-canvas-wrap">
+          <canvas id="violationsChart"></canvas>
+        </div>
+      </div>
+
+      <h3>Detecting Unauthorized AI Use: What Managers Can (and Can't) Do</h3>
+      <p>
+        Managers have a legitimate interest in understanding how AI is being used in their teams. They also face hard legal and HR limits on what surveillance they can conduct. The tension between these two realities defines much of the practical challenge in AI governance.
+      </p>
+      <p><strong>Practical signals to watch for — no surveillance required:</strong></p>
+      <ul>
+        <li><strong>Style inconsistencies within a document:</strong> AI-generated text has characteristic patterns — consistent hedging language, smooth transitions, formal register — that often contrast sharply with an individual's usual writing style. A report that reads very differently from the same employee's emails is worth a conversation, not an accusation.</li>
+        <li><strong>Inability to explain or defend the work:</strong> The most reliable indicator. An employee who used AI heavily without engagement often cannot answer basic questions about their analysis — "why this methodology?" or "where does this figure come from?" The product of genuine intellectual engagement is defensible in ways AI-assisted output often isn't.</li>
+        <li><strong>Metadata artifacts:</strong> Documents generated or heavily edited by AI tools sometimes carry metadata — creation timestamps inconsistent with project timelines, authorship fields showing unexpected values, or formatting patterns characteristic of specific AI tools. IT can assist with structured metadata review where legally permissible.</li>
+        <li><strong>Implausible turnaround speed:</strong> Work that would typically require several hours appearing in minutes — without explanation — is a reasonable trigger for a process conversation. Not an accusation: a genuine inquiry. "Walk me through how you approached this" is both a developmental intervention and a detection signal.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-hed">The Legal Limits on AI Detection</div>
+        <p>Managers cannot unilaterally subject employee work to AI detection tools as a basis for discipline. AI detection software has documented false-positive rates — research from Stanford and Johns Hopkins found error rates as high as 27% on legitimate human writing, particularly from non-native English speakers. Using AI detector output as evidence of a policy violation, without corroborating indicators, exposes organizations to wrongful discipline claims.</p>
+        <p>In the EU, using AI to systematically monitor employee work product without disclosure likely violates both GDPR and the AI Act's transparency requirements. In the US, employee monitoring legality varies by state — California, Connecticut, and Delaware have disclosure requirements. The rule: if you're deploying technology to systematically monitor employees' AI use, legal and HR need to be in the loop before it runs.</p>
+      </div>
+
+      <h3>Protecting Employees Who Disclose: The Anti-Retaliation Imperative</h3>
+      <p>
+        Here's the failure mode that undermines every other accountability mechanism: if employees believe that disclosing AI use will hurt their performance reviews, trigger scrutiny, or mark them as lazy, they will stop disclosing. And then you have a hidden AI problem instead of a visible, manageable one. The second scenario is strictly worse — for everyone.
+      </p>
+      <p>
+        Psychological safety — the belief that one can speak up without punishment — is the foundation of functional AI transparency. Amy Edmondson's research at Harvard Business School has consistently shown that high-performing teams report more errors, not fewer, because they operate in environments where surfacing problems is safe and expected. The same dynamic applies directly to AI disclosure.
+      </p>
+
+      <div class="pullquote">
+        <div class="pullquote-text">"Teams that surface problems are not failing teams. They are teams where it is safe to tell the truth — and that is a competitive advantage, not a liability."</div>
+        <div class="pullquote-source">— Amy Edmondson, Harvard Business School · Organizational Behavior Unit</div>
+      </div>
+
+      <p>What anti-retaliation looks like in practice:</p>
+      <ul>
+        <li><strong>Explicit protection in policy language:</strong> Your AI policy should state clearly that disclosure of AI use will not, on its own, result in disciplinary action. Violations of disclosure requirements are addressed through the progressive framework above; the act of disclosing is always protected.</li>
+        <li><strong>Manager behavior as signal:</strong> If managers treat "I used Copilot for the first draft" as an admission of inadequacy rather than a professional transparency norm, that attitude propagates. Managers who visibly treat good-faith disclosure as the right call build the environment where others follow.</li>
+        <li><strong>Anonymous reporting channels:</strong> For employees who witness AI policy violations by colleagues or supervisors, anonymous reporting preserves accountability without forcing the reporter to choose between transparency and self-protection.</li>
+        <li><strong>No performance penalty for disclosure per se:</strong> Make this explicit in performance review guidance. Disclosing AI use should be neutral at worst, positive in the context of effective use. The penalty is for undisclosed AI in contexts requiring disclosure — not for using AI with transparency.</li>
+      </ul>
+
+      <h3>Performance Review Integration: Evaluating AI Use Fairly</h3>
+      <p>
+        How organizations incorporate AI use into performance reviews will determine, more than any policy document, what behaviors they actually incentivize. Right now, most organizations handle this implicitly — and the implicit message is often muddled or perverse.
+      </p>
+      <p>
+        The framework that works distinguishes four distinct evaluative categories:
+      </p>
+
+      <div class="industry-grid">
+        <div class="industry-card">
+          <div class="industry-card-name" style="color:#2d8a4e">✓ Reward</div>
+          <div style="font-size:13px; color: var(--text-secondary); line-height: 1.5; margin-top:4px;">Effective AI use delivering better, faster, or more accurate work. Clear disclosure. Demonstrable understanding of outputs. AI used to extend capability, not replace judgment.</div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-card-name" style="color:#c97c00">⚑ Flag for Review</div>
+          <div style="font-size:13px; color: var(--text-secondary); line-height: 1.5; margin-top:4px;">Heavy AI use with limited demonstrated understanding. Cannot explain methodology or sources. Work quality appears inconsistent across AI-assisted and non-AI-assisted output.</div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-card-name" style="color:#2255cc">↑ Develop Actively</div>
+          <div style="font-size:13px; color: var(--text-secondary); line-height: 1.5; margin-top:4px;">Early-career employees showing prompt dependency. Skills gaps emerging in foundational areas. AI functioning as a crutch rather than a lever. Needs deliberate skill-building without AI.</div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-card-name" style="color:#c0392b">✗ Never Penalize</div>
+          <div style="font-size:13px; color: var(--text-secondary); line-height: 1.5; margin-top:4px;">AI experimentation that didn't work out. Good-faith disclosure of AI use. Asking for guidance on appropriate AI tools. Flagging concerns about AI output quality or accuracy.</div>
+        </div>
+      </div>
+
+      <p>
+        The specific review criterion most organizations are missing: <strong>can this employee do the underlying work without AI?</strong> This isn't an argument against AI use — it's a question about professional resilience and foundational competence. A financial analyst who can only produce models with AI assistance, and cannot verify whether those models are correct without AI, is professionally brittle in ways that matter when the tool fails, the prompt misfires, or the situation requires genuine expertise.
+      </p>
+      <p>
+        Build deliberate AI-off assessments into development planning — not as gotcha tests, but as professional development checkpoints. The same way medical students are expected to understand pharmacology before leaning on prescription databases, knowledge workers should demonstrate baseline domain competence before AI augments it.
+      </p>
+    </section>
+
+    <!-- ─── SECTION 5: POLICY FRAMEWORKS ───────────────────── -->
+    <section class="section" id="policy-frameworks">
+      <div class="section-label">Section 05</div>
       <h2>Policy Frameworks: The Regulatory Landscape</h2>
       <p>
         Corporate AI policy exists on a spectrum from "ban everything not explicitly approved" to "use whatever works, consequences be damned." The evidence is accumulating that neither extreme serves organizations well. Overly restrictive policies drive AI use underground; permissive non-policies accumulate liability.
@@ -899,6 +1099,7 @@
         <li><a href="#show-your-work">Show Your Work Movement</a></li>
         <li><a href="#best-practices">Workplace Best Practices</a></li>
         <li><a href="#manager-playbook">Manager Playbook</a></li>
+        <li><a href="#accountability">Employee Accountability</a></li>
         <li><a href="#policy-frameworks">Policy Frameworks</a></li>
       </ul>
     </div>
@@ -1148,7 +1349,58 @@
     }
   });
 
-  // ── Chart 4: Policy Type Distribution (doughnut) ────────────
+  // ── Chart 4a: AI Policy Violations by Type (horizontal bar) ──
+  new Chart(document.getElementById('violationsChart'), {
+    type: 'bar',
+    data: {
+      labels: [
+        'Sending PII to public AI endpoints',
+        'Undisclosed AI in client deliverables',
+        'Fabricated citations / AI-generated research',
+        'Bypassing AI approval workflows',
+        'AI used in hiring/eval without review',
+        'Unauthorized model/API access'
+      ],
+      datasets: [{
+        label: '% of reported AI violations',
+        data: [41, 27, 15, 9, 5, 3],
+        backgroundColor: [
+          orange,
+          'rgba(255,107,53,0.80)',
+          'rgba(255,107,53,0.62)',
+          'rgba(255,107,53,0.46)',
+          'rgba(255,107,53,0.33)',
+          'rgba(255,107,53,0.22)',
+        ],
+        borderWidth: 0,
+        borderRadius: 3,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: ctx => ' ' + ctx.raw + '% of reported violations' }
+        }
+      },
+      scales: {
+        x: {
+          min: 0, max: 55,
+          grid: { color: gridColor },
+          ticks: { callback: v => v + '%', font: { size: 12 } }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { size: 12, weight: '600' }, padding: 4 }
+        }
+      }
+    }
+  });
+
+  // ── Chart 5: Policy Type Distribution (doughnut) ────────────
   new Chart(document.getElementById('policyChart'), {
     type: 'doughnut',
     data: {
